@@ -50,6 +50,16 @@
             "button_color_override": ""
           }
         },
+        "banner_Umajqi": {
+          "type": "banner",
+          "settings": {
+            "show_on": "normal",
+            "banner-lg": "shopify://shop_images/black-friday-2026-1400x350.jpg",
+            "banner-sm": "shopify://shop_images/black-friday-2026-800x427.jpg",
+            "link": "/collections/black-friday-cyber-monday-deals",
+            "coupon-code": ""
+          }
+        },
         "banner_xWQm6F": {
           "type": "banner",
           "settings": {
@@ -57,17 +67,6 @@
             "banner-lg": "shopify://shop_images/cf-clearance-cleanout-desktop-fall-2026-1400-x-350.jpg",
             "banner-sm": "shopify://shop_images/clearance-cleanout-mobile-fall-2026-800x427.jpg",
             "link": "/collections/clearance",
-            "coupon-code": ""
-          }
-        },
-        "banner_Umajqi": {
-          "type": "banner",
-          "disabled": true,
-          "settings": {
-            "show_on": "normal",
-            "banner-lg": "shopify://shop_images/black-friday-2026-1400x350.jpg",
-            "banner-sm": "shopify://shop_images/black-friday-2026-800x427.jpg",
-            "link": "/collections/black-friday-cyber-monday-deals",
             "coupon-code": ""
           }
         },
@@ -240,8 +239,8 @@
       "block_order": [
         "banner_fBRmfm",
         "slide_v2_P6jUBi",
-        "banner_xWQm6F",
         "banner_Umajqi",
+        "banner_xWQm6F",
         "banner_fLBUa3",
         "banner_qaQPaP",
         "slide_v2_tHeccM",
