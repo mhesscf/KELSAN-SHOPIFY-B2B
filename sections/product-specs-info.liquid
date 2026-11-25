@@ -33,29 +33,102 @@
 <section class="product-single-spec-manual">
     <div class="container">
         <div class="row space-between">
+
             <div class="l">
+                {%- if product.metafields.plytix.specs_product_info -%}
+                    <h2>Product Info</h2>
+
+                    <div class="spec-table">
+                        <div class="inner">
+                            {%- assign specsinfo = product.metafields.plytix.specs_product_info | split: ";;" -%}
+                            {%- assign specsinfo_labels = '' | split: ';;' -%}
+                            {%- assign brand = "" -%}
+
+                            {%- for spec in specsinfo -%}
+                                {%- assign attr = spec | split: "::" -%}
+
+                                {%- comment -%}Collect Product Info labels for duplicate checking{%- endcomment -%}
+                                {%- assign current_label = attr | slice: 0, 1 -%}
+                                {%- assign specsinfo_labels = specsinfo_labels | concat: current_label -%}
+
+                                {%- if attr[0] == 'Manufacturer' and attr[1] == brand -%}
+                                    {%- comment -%}do not print{%- endcomment -%}
+                                {%- elsif attr[1] != "None" -%}
+                                    {%- if attr[0] == 'Brand' -%}
+                                        {%- assign brand = attr[1] -%}
+                                    {%- endif -%}
+
+                                    <div class="row">
+                                        <div class="label">{{ attr[0] }}</div>
+
+                                        {%- assign attrVal = attr[1] | remove: "[" | remove: "]" | remove: "'" -%}
+
+                                        {%- if attrVal == 'false' or attrVal == 'False' -%}
+                                            <div class="value">No</div>
+                                        {%- else -%}
+                                            {%- assign attrValfinal = attr[1] | replace: '&deg;', '°' | replace: '&sup2;', '²' | replace: '&#178;', '²' -%}
+                                            {%- assign attrValfinal = attrValfinal | replace: '&amp;', '&' | replace: '&#38;', '&' -%}
+                                            {%- assign attrValfinal = attrValfinal | replace: '&trade;', '™' | replace: '&reg;', '®' -%}
+
+                                            {%- if attr[0] == 'Operating Weight (lbs.)' or attr[0] == 'Packaged Weight (lbs.)' -%}
+
+                                                {%- assign attrValfinal = attrValfinal | remove: "[" | remove: "]" | replace: ';', ', ' | newline_to_br -%}
+
+                                                {% comment %}Remove Decimal if there isn't a value other than 0 in it{% endcomment %}
+                                                {%- assign attrValfinalSplit = attrValfinal | split: "." -%}
+                                                {%- if attrValfinalSplit.size > 1 -%}
+                                                    {%- assign decimalVal = attrValfinalSplit[1] | plus: 0 -%}
+                                                    {%- if decimalVal == 0 -%}
+                                                        {%- assign attrValfinal = attrValfinalSplit[0] -%}
+                                                    {%- endif -%}
+                                                {%- endif -%}
+
+                                                <div class="value">{{ attrValfinal }}</div>
+
+                                            {%- else -%}
+                                                <div class="value">{{ attrValfinal | remove: "[" | remove: "]" | replace: ';', ', ' | newline_to_br }}</div>
+                                            {%- endif -%}
+                                        {%- endif -%}
+                                    </div>
+                                {%- endif -%}
+                            {%- endfor -%}
+                        </div>
+                    </div>
+                {%- endif -%}
                 <h2>Product Specs</h2>
+
                 <div class="spec-table">
                     <div class="inner">
                         {%- assign specs = product.metafields.plytix.specs | split: ";;" -%}
                         {%- assign brand = "" -%}
+
                         {%- for spec in specs -%}
                             {%- assign attr = spec | split: "::" -%}
+
+                            {%- comment -%}Skip labels already found in Product Info{%- endcomment -%}
+                            {%- if specsinfo_labels contains attr[0] -%}
+                                {%- continue -%}
+                            {%- endif -%}
+
                             {%- if attr[0] == 'Manufacturer' and attr[1] == brand -%}
-                            {%- comment -%}do not print{%- endcomment -%}
+                                {%- comment -%}do not print{%- endcomment -%}
                             {%- elsif attr[1] != "None" -%}
                                 {%- if attr[0] == 'Brand' -%}
                                     {%- assign brand = attr[1] -%}
                                 {%- endif -%}
+
                                 <div class="row">
                                     <div class="label">{{ attr[0] }}</div>
-                                    {%- assign attrVal = attr[1] | remove: "[" | remove: "]" |  remove : "'" -%}
+
+                                    {%- assign attrVal = attr[1] | remove: "[" | remove: "]" | remove: "'" -%}
+
                                     {%- if attrVal == 'false' or attrVal == 'False' -%}
                                         <div class="value">No</div>
                                     {%- else -%}
-                                        {%- assign attrValfinal = attr[1] | replace: '&deg;' ,'°' | replace: '&sup2;' ,'²' | replace: '&#178;' ,'²' -%}
-                                        {%- assign attrValfinal = attrValfinal | replace: '&amp;' ,'&' | replace: '&#38;' ,'&' -%}
-                                        {%- assign attrValfinal = attrValfinal | replace: '&trade;' ,'™' | replace: '&reg;' ,'®' -%}
+                                        {%- assign attrValfinal = attr[1] | replace: '&deg;', '°' | replace: '&sup2;', '²' | replace: '&#178;', '²' -%}
+                                        {%- assign attrValfinal = attrValfinal | replace: '&amp;', '&' | replace: '&#38;', '&' -%}
+                                        {%- assign attrValfinal = attrValfinal | replace: '&trade;', '™' | replace: '&reg;', '®' -%}
+
                                         {%- if attr[0] == 'Operating Weight (lbs.)' or attr[0] == 'Packaged Weight (lbs.)' -%}
 
                                             {%- assign attrValfinal = attrValfinal | remove: "[" | remove: "]" | replace: ';', ', ' | newline_to_br -%}
@@ -65,12 +138,11 @@
                                             {%- if attrValfinalSplit.size > 1 -%}
                                                 {%- assign decimalVal = attrValfinalSplit[1] | plus: 0 -%}
                                                 {%- if decimalVal == 0 -%}
-                                                    {%- assign attrValfinal =attrValfinalSplit[0] -%}
+                                                    {%- assign attrValfinal = attrValfinalSplit[0] -%}
                                                 {%- endif -%}
                                             {%- endif -%}
 
                                             <div class="value">{{ attrValfinal }}</div>
-
 
                                         {%- else -%}
                                             <div class="value">{{ attrValfinal | remove: "[" | remove: "]" | replace: ';', ', ' | newline_to_br }}</div>
