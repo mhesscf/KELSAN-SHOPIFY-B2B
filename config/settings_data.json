@@ -302,7 +302,7 @@
           ".alert-bar.show {border-bottom: 1px solid white;}"
         ],
         "settings": {
-          "show_announcement": true,
+          "show_announcement": false,
           "homepage_announcement": false,
           "announcement_text": "In observance of Thanksgiving, we will be closed on Thursday, November 26th & Friday, November 27th. We will reopen on Monday, November 30th.",
           "announcement_text_mobile": "In observance of Thanksgiving, we will be closed on Thursday, November 26th & Friday, November 27th. We will reopen on Monday, November 30th.",
