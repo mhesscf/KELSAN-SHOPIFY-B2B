@@ -103,7 +103,7 @@
             "right_image": "",
             "right_image_alt": "",
             "text_area_html": "<div class=\"top-text\">Deluxe Cleaning, Superior Savings!</div>\n<h1>Trusted Clean 'Deluxe' Non-Heated 12-Gallon Box Extractor</h1>\n<div>Was: $2,099.99<br/>Now: $1,849.99</div>",
-            "text_area_css": "@media screen and (min-width: 719px) {\n\t.slideshow-v2 .slideshow-slide__content--slide_v2_tHeccM .middle-image{\n\tmargin-top:10px;\n\tmargin-left:-15px;\nmax-width:260px;\n\t}\n}\n\n@media screen and (max-width: 718px) {\n\t.slideshow-v2 .slideshow-slide__content--slide_v2_tHeccM .middle-image{\n\tpadding-top:15px;\n\t}\n}\n.slideshow-v2 .slideshow-slide__content--slide_v2_nhVKm9 h1{\nfont-size:28px;\n}",
+            "text_area_css": "@media screen and (min-width: 719px) {\n\t.slideshow-v2 .slideshow-slide__content--slide_v2_tHeccM .middle-image{\n\tmargin-top:10px;\n\tmargin-left:-15px;\nmax-width:342px;\n\t}\n}\n\n@media screen and (max-width: 718px) {\n\t.slideshow-v2 .slideshow-slide__content--slide_v2_tHeccM .middle-image{\n\tpadding-top:15px;\n\t}\n}\n.slideshow-v2 .slideshow-slide__content--slide_v2_tHeccM h1{\nfont-size:32px;\n}",
             "bg_link": "/products/non-heated-12-gallon-box-extractor",
             "promo_link": "",
             "button_one_label": "Save $250",
