@@ -125,10 +125,10 @@
             "right_image_alt": "",
             "text_area_html": "<div class=\"top-text\">Commercial Grade, Cost Effective.</div>\n<h1>Trusted Clean 20\" Commercial Grade Floor Buffer</h1>\n<div>Was: $974.99<br/>Now: $849.99</div>",
             "text_area_css": "@media screen and (min-width: 719px) {\n\t.slideshow-v2 .slideshow-slide__content--slide_v2_cqVtUz .middle-image{\n\tmargin-top:8px;\n\tmax-height:336px;\n\tmargin-left: -14px;\n\t}\n}\n@media screen and (max-width: 718px) {\n\t.slideshow-v2 .slideshow-slide__content--slide_v2_cqVtUz .middle-image{\n\tpadding-top:7px;\n\t}\n}",
-            "bg_link": "/products/trusted-clean-quench-wet-push-vacuum",
+            "bg_link": "/products/trusted-clean-bk-20-inch-heavy-duty-floor-buffer",
             "promo_link": "",
-            "button_one_label": "Save $75",
-            "button_one_link": "/products/trusted-clean-quench-wet-push-vacuum",
+            "button_one_label": "Save $125",
+            "button_one_link": "/products/trusted-clean-bk-20-inch-heavy-duty-floor-buffer",
             "button_two_label": "",
             "button_two_link": "",
             "button_color_override": ""
