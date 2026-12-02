@@ -50,6 +50,16 @@
             "button_color_override": ""
           }
         },
+        "banner_Umajqi": {
+          "type": "banner",
+          "settings": {
+            "show_on": "normal",
+            "banner-lg": "shopify://shop_images/black-friday-2026-1400x350.jpg",
+            "banner-sm": "shopify://shop_images/black-friday-2026-800x427.jpg",
+            "link": "/collections/black-friday-cyber-monday-deals",
+            "coupon-code": ""
+          }
+        },
         "banner_xWQm6F": {
           "type": "banner",
           "settings": {
@@ -58,16 +68,6 @@
             "banner-sm": "shopify://shop_images/clearance-cleanout-mobile-fall-2026-800x427.jpg",
             "link": "/collections/clearance",
             "coupon-code": ""
-          }
-        },
-        "banner_Umajqi": {
-          "type": "banner",
-          "settings": {
-            "show_on": "normal",
-            "banner-lg": "shopify://shop_images/scrubber-sale-15-fall-2026.jpg",
-            "banner-sm": "shopify://shop_images/scrubber-sale-15-fall-2026-mobile.jpg",
-            "link": "/collections/walk-behind-auto-scrubbers?filter.p.tag=Fall+Scrubber+Sale",
-            "coupon-code": "SCRUB26"
           }
         },
         "banner_fLBUa3": {
@@ -94,21 +94,20 @@
         },
         "slide_v2_tHeccM": {
           "type": "slide_v2",
-          "disabled": true,
           "settings": {
             "show_on": "normal",
-            "sotm_icon": "10",
+            "sotm_icon": "12",
             "background_image": "/cdn/shop/files/bg-blue-w-strip.jpg?v=1733326204",
-            "middle_image": "/cdn/shop/files/cpl-cf-25xg-2pw-special.png?v=2143",
-            "middle_image_alt": "CleanFreak® 500 PSI Commercial Carpet Extractor Special",
+            "middle_image": "/cdn/shop/files/tpl-12-100-ce-tcp-special.png",
+            "middle_image_alt": "Trusted Clean 'Deluxe' Non-Heated 12-Gallon Box Extractor Special",
             "right_image": "",
             "right_image_alt": "",
-            "text_area_html": "<div class=\"top-text\">Deep Clean Carpets at a Discount.</div>\n<h1>CleanFreak® 500 PSI Commercial Carpet Extractor</h1>\n<div>Was: $2,599.99<br/>Now: $2,299.99</div>",
-            "text_area_css": "@media screen and (min-width: 719px) {\n\t.slideshow-v2 .slideshow-slide__content--slide_v2_tHeccM .middle-image{\n\tmargin-top:10px;\n\tmargin-left:-15px;\nmax-width:260px;\n\t}\n}\n\n@media screen and (max-width: 718px) {\n\t.slideshow-v2 .slideshow-slide__content--slide_v2_tHeccM .middle-image{\n\tpadding-top:15px;\n\t}\n}\n.slideshow-v2 .slideshow-slide__content--slide_v2_nhVKm9 h1{\nfont-size:28px;\n}",
-            "bg_link": "/products/500-psi-commercial-carpet-cleaner",
+            "text_area_html": "<div class=\"top-text\">Deluxe Cleaning, Superior Savings!</div>\n<h1>Trusted Clean 'Deluxe' Non-Heated 12-Gallon Box Extractor</h1>\n<div>Was: $2,099.99<br/>Now: $1,849.99</div>",
+            "text_area_css": "@media screen and (min-width: 719px) {\n\t.slideshow-v2 .slideshow-slide__content--slide_v2_tHeccM .middle-image{\n\tmargin-top:10px;\n\tmargin-left:-15px;\nmax-width:342px;\n\t}\n}\n\n@media screen and (max-width: 718px) {\n\t.slideshow-v2 .slideshow-slide__content--slide_v2_tHeccM .middle-image{\n\tpadding-top:15px;\n\t\tmax-width: unset;\n\t}\n}\n.slideshow-v2 .slideshow-slide__content--slide_v2_tHeccM h1{\nfont-size:32px;\n}",
+            "bg_link": "/products/non-heated-12-gallon-box-extractor",
             "promo_link": "",
-            "button_one_label": "Save $300",
-            "button_one_link": "/products/500-psi-commercial-carpet-cleaner",
+            "button_one_label": "Save $250",
+            "button_one_link": "/products/non-heated-12-gallon-box-extractor",
             "button_two_label": "",
             "button_two_link": "",
             "button_color_override": ""
@@ -116,21 +115,20 @@
         },
         "slide_v2_cqVtUz": {
           "type": "slide_v2",
-          "disabled": true,
           "settings": {
             "show_on": "normal",
-            "sotm_icon": "10",
+            "sotm_icon": "12",
             "background_image": "/cdn/shop/files/bg-blue-w-strip.jpg?v=17333262043",
-            "middle_image": "/cdn/shop/files/cpl-18vac-24sq-special.png",
-            "middle_image_alt": "Trusted Clean 'Quench' Wet Push Vacuum Special of the Month",
+            "middle_image": "/cdn/shop/files/tpl-bk-20-tc-special.png",
+            "middle_image_alt": "Trusted Clean 20\" Commercial Grade Floor Buffer Special of the Month",
             "right_image": "",
             "right_image_alt": "",
-            "text_area_html": "<div class=\"top-text\">Quench your mess for less!</div>\n<h1>Trusted Clean 'Quench' Wet Push Vacuum - 18 Gallons</h1>\n<div>Was: $949.99<br/>Now: $874.99</div>",
-            "text_area_css": "@media screen and (min-width: 719px) {\n\t.slideshow-v2 .slideshow-slide__content--slide_v2_cqVtUz .middle-image{\n\tmargin-top:8px;\n\tmax-height:336px;\n\tmargin-left: -14px;\n\t}\n}\n@media screen and (max-width: 718px) {\n\t.slideshow-v2 .slideshow-slide__content--slide_v2_cqVtUz .middle-image{\n\tpadding-top:7px;\n\t}\n}",
-            "bg_link": "/products/trusted-clean-quench-wet-push-vacuum",
+            "text_area_html": "<div class=\"top-text\">Commercial Grade, Cost Effective.</div>\n<h1>Trusted Clean 20\" Commercial Grade Floor Buffer</h1>\n<div>Was: $974.99<br/>Now: $849.99</div>",
+            "text_area_css": "@media screen and (min-width: 719px) {\n\t.slideshow-v2 .slideshow-slide__content--slide_v2_cqVtUz .middle-image{\n\tmargin-top:8px;\n\tmax-height:336px;\n\tmargin-left: -14px;\n\t}\n\n.slideshow-v2 .slideshow-slide__content--slide_v2_cqVtUz .custom-text h1{\nfont-size:32px;\nline-height:34px;\n}\n\n}\n@media screen and (max-width: 718px) {\n\t.slideshow-v2 .slideshow-slide__content--slide_v2_cqVtUz .middle-image{\n\tpadding-top:7px;\n\t}\n}",
+            "bg_link": "/products/trusted-clean-bk-20-inch-heavy-duty-floor-buffer",
             "promo_link": "",
-            "button_one_label": "Save $75",
-            "button_one_link": "/products/trusted-clean-quench-wet-push-vacuum",
+            "button_one_label": "Save $125",
+            "button_one_link": "/products/trusted-clean-bk-20-inch-heavy-duty-floor-buffer",
             "button_two_label": "",
             "button_two_link": "",
             "button_color_override": ""
@@ -138,6 +136,7 @@
         },
         "slide_v2_8YK4yh": {
           "type": "slide_v2",
+          "disabled": true,
           "settings": {
             "show_on": "normal",
             "sotm_icon": "11",
@@ -159,6 +158,7 @@
         },
         "slide_v2_AQhw3c": {
           "type": "slide_v2",
+          "disabled": true,
           "settings": {
             "show_on": "normal",
             "sotm_icon": "11",
@@ -239,8 +239,8 @@
       "block_order": [
         "banner_fBRmfm",
         "slide_v2_P6jUBi",
-        "banner_xWQm6F",
         "banner_Umajqi",
+        "banner_xWQm6F",
         "banner_fLBUa3",
         "banner_qaQPaP",
         "slide_v2_tHeccM",
