@@ -5,39 +5,43 @@
 
     <!-- Consent Mode (Basic): deny by default, then update from termageddon/Usercentrics choices -->
     {%- if shop.permanent_domain contains "cleanfreak-dev.myshopify.com" -%}
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){ dataLayer.push(arguments); }
-  gtag('consent', 'default', {
-    ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied',
-    analytics_storage: 'denied', functionality_storage: 'granted', security_storage: 'granted',
-    wait_for_update: 500
-  });
-  (function () {
-    // Usercentrics service IDs from this site's settings (I-1p6AWg3HOeMA)
-    var GA = 'HkocEodjb7', MS_ADS = 'dsS7z9Hv4', DCLICK = '9V8bg4D63', CLARITY = 'jzMEq56vW';
-    function sync() {
-      if (!window.UC_UI || !UC_UI.getServicesBaseInfo) return;
-      var s = {};
-      UC_UI.getServicesBaseInfo().forEach(function (x) { s[x.id] = !!(x.consent && x.consent.status); });
-      var ads = s[MS_ADS] || s[DCLICK];
-      var v = function (b) { return b ? 'granted' : 'denied'; };
-      gtag('consent', 'update', {
-        analytics_storage: v(s[GA]),
-        ad_storage: v(ads), ad_user_data: v(ads), ad_personalization: v(ads)
-      });
-      dataLayer.push({ event: 'uc_consent_update', uc_ga: !!s[GA], uc_clarity: !!s[CLARITY], uc_ms_ads: !!s[MS_ADS] });
-    }
-    window.addEventListener('UC_UI_INITIALIZED', sync);
-    window.addEventListener('UC_UI_CMP_EVENT', function () { setTimeout(sync, 50); });
-  })();
-</script>
 
+        {% comment %} Old termageddon setup (V2)
+            <script>
+                window.dataLayer = window.dataLayer || [];
+                function gtag(){ dataLayer.push(arguments); }
+                gtag('consent', 'default', {
+                    ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied',
+                    analytics_storage: 'denied', functionality_storage: 'granted', security_storage: 'granted',
+                    wait_for_update: 500
+                });
+                (function () {
+                    // Usercentrics service IDs from this site's settings (I-1p6AWg3HOeMA)
+                    var GA = 'HkocEodjb7', MS_ADS = 'dsS7z9Hv4', DCLICK = '9V8bg4D63', CLARITY = 'jzMEq56vW';
+                    function sync() {
+                    if (!window.UC_UI || !UC_UI.getServicesBaseInfo) return;
+                    var s = {};
+                    UC_UI.getServicesBaseInfo().forEach(function (x) { s[x.id] = !!(x.consent && x.consent.status); });
+                    var ads = s[MS_ADS] || s[DCLICK];
+                    var v = function (b) { return b ? 'granted' : 'denied'; };
+                    gtag('consent', 'update', {
+                        analytics_storage: v(s[GA]),
+                        ad_storage: v(ads), ad_user_data: v(ads), ad_personalization: v(ads)
+                    });
+                    dataLayer.push({ event: 'uc_consent_update', uc_ga: !!s[GA], uc_clarity: !!s[CLARITY], uc_ms_ads: !!s[MS_ADS] });
+                    }
+                    window.addEventListener('UC_UI_INITIALIZED', sync);
+                    window.addEventListener('UC_UI_CMP_EVENT', function () { setTimeout(sync, 50); });
+                })();
+                </script>
+    
 <!-- termageddon -->
 
     <link rel='preconnect' href='//privacy-proxy.usercentrics.eu'><link rel='preload' href='//privacy-proxy.usercentrics.eu/latest/uc-block.bundle.js' as='script'><script type='application/javascript' src='https://privacy-proxy.usercentrics.eu/latest/uc-block.bundle.js'></script><script id='usercentrics-cmp' src='https://app.usercentrics.eu/browser-ui/latest/loader.js' data-settings-id='I-1p6AWg3HOeMA' async></script><script>uc.setCustomTranslations('https://termageddon.ams3.cdn.digitaloceanspaces.com/translations/');</script>
-{%- endif -%}
 
+
+
+ 
 <script>
 (function () {
   var MAP = {
@@ -89,6 +93,16 @@
   window.addEventListener('UC_UI_CMP_EVENT', sync);
 })();
 </script>
+end of old termageddon setup
+{% endcomment %}
+ 
+
+{% comment %}New termageddon setup (V3){% endcomment %}
+
+<link rel='preconnect' href='//privacy-proxy.usercentrics.eu'><link rel='preload' href='//privacy-proxy.usercentrics.eu/latest/uc-block.bundle.js' as='script'><script type='application/javascript' src='https://privacy-proxy.usercentrics.eu/latest/uc-block.bundle.js'></script><script id='usercentrics-cmp' src='https://web.cmp.usercentrics.eu/ui/loader.js' data-settings-id='I-1p6AWg3HOeMA' async></script><script>uc.setCustomTranslations('https://termageddon.ams3.cdn.digitaloceanspaces.com/translations/');</script>
+
+
+{%- endif -%} <!-- end of termageddon. -->
 
 <!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
@@ -404,6 +418,117 @@ window.TriplePixelData={TripleName:"cleanfreak-prod.myshopify.com",ver:"2.12",pl
     </script>
 
 
+
+    <!-- Usercentrics Consent Tracking Script needed for shopify -->
+
+<script type="text/javascript">
+
+     window.Shopify.loadFeatures(
+
+       [{ name: 'consent-tracking-api', version: '0.1' }],
+
+       error => {
+
+         if (error) throw error
+
+         console.log('** Shopify Consent Tracking API loaded');
+
+         const syncTrackingConsent = consentObj => {
+
+           window.Shopify.customerPrivacy.setTrackingConsent(consentObj, () => {
+
+             console.log("** UC consent synced with Shopify Customer Privacy API")
+
+             console.log("- Shopify consent:")
+
+             console.log(window.Shopify.customerPrivacy.currentVisitorConsent())
+
+             console.log("--------------------------")
+
+           })
+
+         }
+
+         window.addEventListener("UC_CONSENT", e => {
+
+           const services = Object.values(e.detail.services)
+
+           const ucAnalytics = services.find(service => service.name == 'Shopify Analytics')
+
+           const ucMarketing = services.find(service => service.name == 'Shopify Marketing')
+
+           const ucPreferences = services.find(service => service.name == 'Shopify Preferences')
+
+           if (ucAnalytics && ucMarketing && ucPreferences) {
+
+             const analyticsConsent = ucAnalytics.consent.given
+
+             const marketingConsent = ucMarketing.consent.given
+
+             const preferencesConsent = ucPreferences.consent.given
+
+             console.log('** Usercentrics consent:')
+
+             console.log("- status: " + e.detail.consent.status)
+
+             console.log("- updatedBy: " + e.detail.consent.updatedBy)
+
+             console.log("- Analytics: " + analyticsConsent)
+
+             console.log("- Marketing: " + marketingConsent)
+
+             console.log("- Preferences: " + preferencesConsent)
+
+             const isOptOut = window.Shopify.customerPrivacy.saleOfDataRegion()
+
+             console.log("** is using Opt-Out framework: " + isOptOut)
+
+             if (isOptOut) {
+
+               const val = e.detail.consent.status == 'ALL_DENIED' ? false : true
+
+               syncTrackingConsent({
+
+                 analytics: val,
+
+                 marketing: val,
+
+                 preferences: val,
+
+                 sale_of_data: val
+
+               })
+
+             } else {    
+
+               syncTrackingConsent({
+
+                 analytics: analyticsConsent,
+
+                 marketing: marketingConsent,
+
+                 preferences: preferencesConsent,
+
+               })
+
+             }
+
+           } else {
+
+             throw 'No DPSs found (Shopify Analytics, Shopify Marketing, Shopify Preferences)'
+
+           }
+
+         })
+
+       }
+
+     )
+
+   </script>
+
+ <!-- Usercentrics Embed Script -->
+ 
 </head>
 
 <body class="template-{{ template.name }}" data-instant-allow-query-string
