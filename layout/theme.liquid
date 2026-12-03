@@ -3,98 +3,8 @@
 <head>
 
 
-    <!-- Consent Mode (Basic): deny by default, then update from termageddon/Usercentrics choices -->
+    <!-- termageddon setup -->
     {%- if shop.permanent_domain contains "cleanfreak-dev.myshopify.com" -%}
-
-        {% comment %} Old termageddon setup (V2)
-            <script>
-                window.dataLayer = window.dataLayer || [];
-                function gtag(){ dataLayer.push(arguments); }
-                gtag('consent', 'default', {
-                    ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied',
-                    analytics_storage: 'denied', functionality_storage: 'granted', security_storage: 'granted',
-                    wait_for_update: 500
-                });
-                (function () {
-                    // Usercentrics service IDs from this site's settings (I-1p6AWg3HOeMA)
-                    var GA = 'HkocEodjb7', MS_ADS = 'dsS7z9Hv4', DCLICK = '9V8bg4D63', CLARITY = 'jzMEq56vW';
-                    function sync() {
-                    if (!window.UC_UI || !UC_UI.getServicesBaseInfo) return;
-                    var s = {};
-                    UC_UI.getServicesBaseInfo().forEach(function (x) { s[x.id] = !!(x.consent && x.consent.status); });
-                    var ads = s[MS_ADS] || s[DCLICK];
-                    var v = function (b) { return b ? 'granted' : 'denied'; };
-                    gtag('consent', 'update', {
-                        analytics_storage: v(s[GA]),
-                        ad_storage: v(ads), ad_user_data: v(ads), ad_personalization: v(ads)
-                    });
-                    dataLayer.push({ event: 'uc_consent_update', uc_ga: !!s[GA], uc_clarity: !!s[CLARITY], uc_ms_ads: !!s[MS_ADS] });
-                    }
-                    window.addEventListener('UC_UI_INITIALIZED', sync);
-                    window.addEventListener('UC_UI_CMP_EVENT', function () { setTimeout(sync, 50); });
-                })();
-                </script>
-    
-<!-- termageddon -->
-
-    <link rel='preconnect' href='//privacy-proxy.usercentrics.eu'><link rel='preload' href='//privacy-proxy.usercentrics.eu/latest/uc-block.bundle.js' as='script'><script type='application/javascript' src='https://privacy-proxy.usercentrics.eu/latest/uc-block.bundle.js'></script><script id='usercentrics-cmp' src='https://app.usercentrics.eu/browser-ui/latest/loader.js' data-settings-id='I-1p6AWg3HOeMA' async></script><script>uc.setCustomTranslations('https://termageddon.ams3.cdn.digitaloceanspaces.com/translations/');</script>
-
-
-
- 
-<script>
-(function () {
-  var MAP = {
-    'Shopify Analytics': 'analytics',
-    'Shopify Marketing': 'marketing',
-    'Shopify Preferences': 'preferences'
-  };
-
-  function getServices() {
-    // CMP v3
-    {% comment %} if (window.__ucCmp && __ucCmp.getConsentDetails) {
-      return __ucCmp.getConsentDetails().then(function (d) {
-        return Object.values(d.services || {}).map(function (s) {
-          return { name: s.name, status: !!(s.consent && s.consent.given) };
-        });
-      });
-    } {% endcomment %}
-    // CMP v2
-    if (window.UC_UI && UC_UI.getServicesBaseInfo) {
-      return Promise.resolve(UC_UI.getServicesBaseInfo().map(function (s) {
-        return { name: s.name, status: !!(s.consent && s.consent.status) };
-      }));
-    }
-    return Promise.resolve(null);
-  }
-
-  function sync() {
-    getServices().then(function (services) {
-      if (!services) return;
-      var c = { analytics: false, marketing: false, preferences: false };
-      services.forEach(function (s) {
-        if (MAP[s.name]) c[MAP[s.name]] = s.status;
-      });
-      c.sale_of_data = c.marketing;
-      window.Shopify.loadFeatures(
-        [{ name: 'consent-tracking-api', version: '0.1' }],
-        function (err) {
-          if (err) return console.error('[uc-shopify] load failed', err);
-          window.Shopify.customerPrivacy.setTrackingConsent(c, function () {
-            console.log('[uc-shopify] synced', c);
-          });
-        }
-      );
-    });
-  }
-
-  window.addEventListener('UC_UI_INITIALIZED', sync);
-  window.addEventListener('UC_CONSENT', sync);
-  window.addEventListener('UC_UI_CMP_EVENT', sync);
-})();
-</script>
-end of old termageddon setup
-{% endcomment %}
  
 
 {% comment %}New termageddon setup (V3){% endcomment %}
@@ -129,7 +39,7 @@ end of old termageddon setup
 <link rel='preconnect dns-prefetch' href='https://api.config-security.com/' crossorigin />
 <link rel='preconnect dns-prefetch' href='https://conf.config-security.com/' crossorigin />
 <link rel='preconnect dns-prefetch' href='https://triplewhale-pixel.web.app/' crossorigin />
-<script data-usercentrics="Triple Whale" >
+<script type="text/plain" data-usercentrics="Triple Whale" >
 {%- if shop.permanent_domain contains "cleanfreak-dev.myshopify.com" -%}
         /* >> TriplePixel :: start*/
 window.TriplePixelData={TripleName:"cleanfreak-dev.myshopify.com",ver:"1.9",plat:"SHOPIFY",isHeadless:false},function(W,H,A,L,E,_,B,N){function O(U,T,P,H,R){void 0===R&&(R=!1),H=new XMLHttpRequest,P?(H.open("POST",U,!0),H.setRequestHeader("Content-Type","application/json")):H.open("GET",U,!0),H.send(JSON.stringify(P||{})),H.onreadystatechange=function(){4===H.readyState&&200===H.status?(R=H.responseText,U.includes(".txt")?eval(R):P||(N[B]=R)):(299<H.status||H.status<200)&&T&&!R&&(R=!0,O(U,T-1,P))}}if(N=window,!N[H+"sn"]){N[H+"sn"]=1;try{A.setItem(H,1+(0|A.getItem(H)||0)),(E=JSON.parse(A.getItem(H+"U")||"[]")).push(location.href),A.setItem(H+"U",JSON.stringify(E))}catch(e){}var i,m,p;A.getItem('"!nC`')||(_=A,A=N,A[H]||(L=function(){return Date.now().toString(36)+"_"+Math.random().toString(36)},E=A[H]=function(t,e){return"State"==t?E.s:(W=L(),(E._q=E._q||[]).push([W,t,e]),W)},E.s="Installed",E._q=[],E.ch=W,B="configSecurityConfModel",N[B]=1,O("https://conf.config-security.com/model",5),i=L(),m=A[atob("c2NyZWVu")],_.setItem("di_pmt_wt",i),p={id:i,action:"profile",avatar:_.getItem("auth-security_rand_salt_"),time:m[atob("d2lkdGg=")]+":"+m[atob("aGVpZ2h0")],host:A.TriplePixelData.TripleName,url:window.location.href,ref:document.referrer,ver:window.TriplePixelData.ver},O("https://api.config-security.com/",5,p),O("https://triplewhale-pixel.web.app/dot1.9.txt",5)))}}("","TriplePixel",localStorage);
@@ -276,7 +186,7 @@ window.TriplePixelData={TripleName:"cleanfreak-prod.myshopify.com",ver:"2.12",pl
     {% render 'qikify-apps' %}
 
     {{ 'qikify-auto-hide.js' | asset_url | script_tag }}
-    {% include 'wiser' %}{% include 'wiser_popup' %}
+    {%- comment -%}{% include 'wiser' %}{% include 'wiser_popup' %}{%- endcomment -%}
     {%- comment -%}{% render 'judgeme_core' %}{%- endcomment -%}
 
   {%- comment -%}keep for cleanfreak's atc tracking. Shouldn't interfere with analyzify's new code
@@ -397,8 +307,8 @@ window.TriplePixelData={TripleName:"cleanfreak-prod.myshopify.com",ver:"2.12",pl
         {% comment %}<script type="text/javascript" async> window.kwipped_approve = window.kwipped_approve || {}; window.kwipped_approve.url = "https://www.kwipped.com"; window.kwipped_approve.approve_id = "eyJpdiI6InoyTFJvUG14N1l2Z3BqSnR1bWpKK2c9PSIsInZhbHVlIjoiSDlnVDR2c01SaHJDRFBxOWdGbU84UT09IiwibWFjIjoiMmVjMzZlZTZhYjNkMmQwYjQzYTU1N2VjNWEwNGZkOGRlNjM3Y2UyNzUzMzhlMTY4ZTBjY2ZjMzUwMjUzY2IzMCJ9"; function init_kwipped_approve_snippet() { var b = document.getElementsByTagName('body')[0]; var t = document.querySelector('approve-widget'); if (!t) { t = document.createElement('approve-widget'); t.setAttribute('theme', 'custom'); t.setAttribute('themestyle', '{"bgcolor":"#303E48","header_font":{"fontFamily":"","fontWeight":"","fontStyle":""},"inner_bgcolor":"#FFFFFF","button_bgcolor":"#D74018","button_border_color":"#FFFFFF","button_text_color":"#FFFFFF","button_font":{"fontFamily":"","fontWeight":"","fontStyle":""},"maintext_font":{"fontFamily":"","fontWeight":"","fontStyle":""},"maintext_color":"#303E48","headertext_color":"#FFFFFF"}'); b.appendChild(t); } var s=document.createElement('script'); s.type= 'text/javascript'; s.src = 'https://api.kwipped.com/approve/plugin/3.0/approve_plugin_loader.php'; b.appendChild(s); } if(document.readyState != 'loading'){ init_kwipped_approve_snippet(); } else{ window.addEventListener('DOMContentLoaded',init_kwipped_approve_snippet); } </script>{% endcomment %}
     {%- endif -%}
     <!-- TrustBox script -->
-    {% comment %} <script type="text/plain" data-usercentrics="Trustpilot" src="//widget.trustpilot.com/bootstrap/v5/tp.widget.bootstrap.min.js" async></script> {% endcomment %}
-     <script type="text/javascript" data-usercentrics="Trustpilot" src="//widget.trustpilot.com/bootstrap/v5/tp.widget.bootstrap.min.js" async></script>
+    <script type="text/plain" data-usercentrics="Trustpilot" src="//widget.trustpilot.com/bootstrap/v5/tp.widget.bootstrap.min.js" async></script>
+     {% comment %} <script type="text/javascript" data-usercentrics="Trustpilot" src="//widget.trustpilot.com/bootstrap/v5/tp.widget.bootstrap.min.js" async></script> {% endcomment %}
     <!-- End TrustBox script -->
 
 {%- comment -%}BEGIN MerchantWidget Code for CF{%- endcomment -%}
@@ -528,7 +438,7 @@ window.TriplePixelData={TripleName:"cleanfreak-prod.myshopify.com",ver:"2.12",pl
    </script>
 
  <!-- Usercentrics Embed Script -->
- 
+
 </head>
 
 <body class="template-{{ template.name }}" data-instant-allow-query-string
