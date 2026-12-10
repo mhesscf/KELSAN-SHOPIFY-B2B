@@ -26,17 +26,27 @@
            {%- endfor -%}
    ---------------------------------------------------------------------------------------
    {%- endcomment -%}
-
+  
     {%- assign productpage = 0 -%}
     {%- if template contains 'product.' or template == 'product' -%}
         {%- assign productpage = 1 -%}
         {%- capture product_url_string -%}
+            {% comment %}
             {%- for collection in product.collections -%}
                 {%- comment -%}ignore-bread tagged collections, ignore all{%- endcomment -%}
                 {%- unless collection.metafields.custom.ignore_in_breadcrumbs -%}
                     {{collection.url }}||
                 {%- endunless -%}
             {%- endfor -%}
+            {% endcomment %}
+
+            {%- for collection in product.collections -%}
+                {%- unless collection.metafields.custom.ignore_in_breadcrumbs.value == true -%}
+                    {{ collection.url }}||
+                {%- endunless -%}
+            {%- endfor -%}
+
+
         {%- endcapture -%}
         {%- comment -%}{%- assign object_url_string = product_url_string | append: product.url -%}{%- endcomment -%}
         {%- assign object_url_string = product_url_string -%}
@@ -595,6 +605,36 @@
         " | split: ","%}
     {%- endif -%}
 
+
+
+
+    {%- assign preferred_urls_string = '' -%}
+
+    {%- if productpage == 1 -%}
+        {%- assign preferred_categories = product.metafields.plytix.cats_4_breadcrumb.value | split: ',' -%}
+
+        {%- for category_name in preferred_categories -%}
+            {%- assign category_name_clean = category_name | strip | downcase -%}
+
+            {%- for collection in product.collections -%}
+                {%- assign collection_name_clean = collection.title | strip | downcase -%}
+
+                {%- if collection_name_clean == category_name_clean -%}
+                    {%- unless collection.metafields.custom.ignore_in_breadcrumbs.value == true -%}
+                        {%- assign preferred_urls_string = preferred_urls_string | append: collection.url | append: '||' -%}
+                    {%- endunless -%}
+                    {%- break -%}
+                {%- endif -%}
+            {%- endfor -%}
+        {%- endfor -%}
+    {%- endif -%}
+
+    {%- assign preferred_urls = preferred_urls_string | split: '||' -%}
+    {%- assign preferred_count = preferred_urls | size -%}
+
+
+
+
     {%- assign urlstolookupobj = urlstolookup | split: '||' -%}
     {%- for urltolookup in urlstolookupobj -%}
         {%- assign urlpostion = 1 -%}
@@ -675,7 +715,18 @@
                     </span>
                 {%- endcapture -%}
                 {%- assign breadcrumbs = breadcrumbs | append: finalbreadtemp | append: '||' -%}
-                {%- assign breadposition = breadposition | append: urlpostion | append: '||' -%}
+
+                {%- assign breadcrumb_priority = urlpostion | plus: preferred_count -%}
+
+                {%- for preferred_url in preferred_urls -%}
+                    {%- if preferred_url == urltolookupclean -%}
+                        {%- assign breadcrumb_priority = forloop.index -%}
+                        {%- break -%}
+                    {%- endif -%}
+                {%- endfor -%}
+
+                {%- assign breadposition = breadposition | append: breadcrumb_priority | append: '||' -%}
+
                 {%- break -%}
             {%- endif -%}
             {%- assign urlpostion = urlpostion | plus: 1 -%}

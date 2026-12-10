@@ -15389,15 +15389,25 @@ nav.breadcrumb a.homebread:hover span,
 	display: none !important;
 }
 -->
-#INDmenu-btn2{
-	max-width:160px;
+#INDmenu-btn2,
+#INDmenu-btn3{
+	max-width:190px;
 	margin:10px 0 0 -2px;
 	color:{{ settings.color_text }};
 	border:1px solid {{ settings.color_text }};
 }
-#INDmenu-btn2:hover{
+#INDmenu-btn2:hover,
+#INDmenu-btn3:hover {
 	color: white;
-	border:1px solid white;
+	border:1px solid hwb(none 100% 0%);
+	text-decoration:none !important;
+}
+#INDmenu-btn3 a{
+	color:#202122;
+}
+#INDmenu-btn3 a:hover{
+	color:white !important;
+	text-decoration:none !important;
 }
 
 .site-footer-block-newsletter .newsletter {
