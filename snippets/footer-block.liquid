@@ -59,7 +59,11 @@
     <div aria-label="" aria-pressed="false" role="button" tabindex="0" id="INDmenu-btn3" class="INDmenu-btn3 main-atc-button thinbtn outlinebtn" tools=""><a href='javascript:UC_UI.showSecondLayer();' id='usercentrics-psl'><i class="fa-duotone fa-light fa-fingerprint" style=""></i> Privacy Settings</a></div>
 
     <a href='javascript:UC_UI.showSecondLayer();' id='usercentrics-psl'>Privacy Settings</a>
-    
+    <a href="#" id="usercentrics-psl"
+   onclick="UC_UI.showSecondLayer(); return false;">
+  Privacy Settings
+</a>
+
   {%- elsif block.type == 'custom-liquid' -%}
     {{ block.settings.custom_liquid }}
   {%- endif -%}
