@@ -57,7 +57,7 @@
     <div class="top-menu-links">
       {%- if shop.permanent_domain contains "cleanfreak-dev.myshopify.com" or shop.permanent_domain contains "cleanfreak-prod.myshopify.com" or shop.permanent_domain contains "airmovers-prod.myshopify.com" or shop.permanent_domain contains "airmovers-dev.myshopify.com" -%}
         {% comment %}hide "get help from an expert if company has a rep"{% endcomment %}
-        {%- assign show_get_help = false -%}
+        {%- assign show_get_help = true -%}
         {%- if customer.current_company.metafields.custom.company_rep_phone.value -%}
           {%- assign show_get_help = false -%}
         {%- endif -%}
