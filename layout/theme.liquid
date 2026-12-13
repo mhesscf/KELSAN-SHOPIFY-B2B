@@ -409,23 +409,17 @@ window.TriplePixelData={TripleName:"cleanfreak-prod.myshopify.com",ver:"2.12",pl
 
              console.log("** is using Opt-Out framework: " + isOptOut)
 
-             if (isOptOut) {
-
-               const val = e.detail.consent.status == 'ALL_DENIED' ? false : true
-
-               syncTrackingConsent({
-
-                 analytics: val,
-
-                 marketing: val,
-
-                 preferences: val,
-
-                 sale_of_data: val
-
-               })
-
-             } else {    
+  
+if (isOptOut) {
+  syncTrackingConsent({
+    analytics: analyticsConsent,
+    marketing: marketingConsent,
+    preferences: preferencesConsent,
+    sale_of_data:
+      e.detail.consent.status === 'ALL_ACCEPTED' &&
+      marketingConsent
+  });
+} else {    
 
                syncTrackingConsent({
 
