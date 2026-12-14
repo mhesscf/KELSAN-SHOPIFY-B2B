@@ -43,9 +43,9 @@
                   {%- if shop.permanent_domain contains "cleanfreak-dev.myshopify.com" or shop.permanent_domain contains "cleanfreak-prod.myshopify.com"-%}
                     {% comment %}CF Script{% endcomment %}
                     {% comment %}<div data-id="eTfn5A8fCFQ" id="thischat" class="main-default-button thinbtn livechat_button cfchat"><a href="https://www.livechat.com/?utm_source=chat_button&utm_medium=referral&utm_campaign=lc_14667759"><span class="atc-button--text">live chat customer service</span></a></div>{% endcomment %}
-                    <div data-id="eTfn5A8fCFQ" id="thischat" class="main-default-button thinbtn livechat_button cfchat"><a href="/pages/contact"><span class="atc-button--text">Chat Unavailable</span></a></div>
+                    <div data-id="eTfn5A8fCFQ" id="thischat" class="troubleshoot-chat main-default-button thinbtn livechat_button cfchat"><a href="/pages/chat-with-us"><span class="atc-button--text">Enable Chat</span></a></div>
                   {%- elsif shop.name contains "CleanFreak B2B"-%}
-                    <div data-id="TVkYGCGQYTk" id="thischat" class="main-default-button thinbtn livechat_button b2bchat"><a href="/pages/contact"><span class="atc-button--text">Chat Unavailable</span></a></div>
+                    <div data-id="TVkYGCGQYTk" id="thischat" class="troubleshoot-chat main-default-button thinbtn livechat_button b2bchat"><a href="/pages/chat-with-us"><span class="atc-button--text">Enable Chat</span></a></div>
                   {%- endif -%}
                 </div>
               </div>
@@ -397,371 +397,376 @@
       <div class="t2u-contact-info-slideout">
         <div class="t2u-phone"><i class="fa-regular fa-phone"></i><a class="phone" href="tel:{{ settings.phone_number }}" target="_blank" rel="noreferrer noopener">{{ settings.phone_number }}</a></div>
         {% comment %}<div class="t2u-chat" onClick="triggerChat()"><i class="fa-regular fa-comment"></i><span class="atc-button--text">Live Chat</span></div>{% endcomment %}
-        <div data-id="eTfn5A8fCFQ" onClick="triggerChat()" id="thischatpullout" class="t2u-chat livechat_button cfchat"><a href="/pages/contact"><span class="atc-button--text">Chat Unavailable</span></a></div>
+  {% comment %}b4 termageddon
+  <div data-id="eTfn5A8fCFQ" onClick="triggerChat()" id="thischatpullout" class="t2u-chat livechat_button cfchat"><a href="/pages/contact"><span class="atc-button--text">Chat Unavailable</span></a></div>
+  {% endcomment %}
+        <div class="troubleshoot-chat t2u-chat livechat_button cfchat"><a href="/pages/chat-with-us"><span class="atc-button--text">Enable Chat</span></a></div>
+
+
       </div>
-    </div>
-  </div>
+</div>
+</div>
 {%- endif -%}
 
 
 <script>
-  jQuery(document).ready(function($) {
-    {% if shop.permanent_domain contains "carpetextractors" %}
-      // popup for "origins=am" param for customers coming from airmovers.com
-      const params = new URLSearchParams(window.location.search);
-      // Check if "origins" is set to "am"
-      if (params.get("origins") === "am") {
-        $('.popup-container').removeClass('hidden');
-        $(".pop-grad").removeClass('hidden');
-        var newhtml = $("<div><div style='text-align:center;'><img style='margin-bottom:-8px' src='https://cdn.shopify.com/s/files/1/0669/8097/0808/files/am-logo.jpg?v=1740084309' alt='airmovers.com'><br/>is now<br/><img src='https://cdn.shopify.com/s/files/1/0669/8097/0808/files/ce-logo.jpg?v=1740084309' alt='carpetextractors.com'><br/><br/>You can view all the products from AirMovers.com in our <a href='/pages/flood-restoration'>Flood Restoration Department</a>.</div></div>").html();
-        $('.popup-container .content').html(newhtml);
-      }
-    {% endif %}
+jQuery(document).ready(function($) {
+{% if shop.permanent_domain contains "carpetextractors" %}
+// popup for "origins=am" param for customers coming from airmovers.com
+const params = new URLSearchParams(window.location.search);
+// Check if "origins" is set to "am"
+if (params.get("origins") === "am") {
+  $('.popup-container').removeClass('hidden');
+  $(".pop-grad").removeClass('hidden');
+  var newhtml = $("<div><div style='text-align:center;'><img style='margin-bottom:-8px' src='https://cdn.shopify.com/s/files/1/0669/8097/0808/files/am-logo.jpg?v=1740084309' alt='airmovers.com'><br/>is now<br/><img src='https://cdn.shopify.com/s/files/1/0669/8097/0808/files/ce-logo.jpg?v=1740084309' alt='carpetextractors.com'><br/><br/>You can view all the products from AirMovers.com in our <a href='/pages/flood-restoration'>Flood Restoration Department</a>.</div></div>").html();
+  $('.popup-container .content').html(newhtml);
+}
+{% endif %}
 
-    $('.launch-t2u-side').on('click', function (e) {
+$('.launch-t2u-side').on('click', function (e) {
 
-      var formhtml = $('.t2u-slideout').html();
+var formhtml = $('.t2u-slideout').html();
 
-      $('.popup-container .content').html(formhtml);
-      $('.popup-container').addClass('rightpop');
+$('.popup-container .content').html(formhtml);
+$('.popup-container').addClass('rightpop');
 
-      $('.popup-container').removeClass('hidden');
-      $(".pop-grad").removeClass('hidden');
-    });
-  });
+$('.popup-container').removeClass('hidden');
+$(".pop-grad").removeClass('hidden');
+});
+});
 
-  function triggerChat(){
-    document.querySelector('#thischat a').click();
-  }
+function triggerChat(){
+document.querySelector('#thischat a').click();
+}
 
 </script>
 
 
 
 <div class="popup-container hidden">
-  <div class="close-pop" onclick="event.stopPropagation(); closechildPop('bund-pop-{{ all_products[bundlep].id }}')">{%- render 'icon-menu-close' -%}</div>
-  <div class="content"></div>
+<div class="close-pop" onclick="event.stopPropagation(); closechildPop('bund-pop-{{ all_products[bundlep].id }}')">{%- render 'icon-menu-close' -%}</div>
+<div class="content"></div>
 </div>
 <script>
-  function closechildPop(el, clear = false){
-    if(clear){
-      $('.freq-item-fgwp').remove();
-    }
-    jQuery(".popup-container").removeClass('widepop');
-    jQuery(".popup-container").addClass('hidden');
-    jQuery(".pop-grad").addClass('hidden');
-    jQuery(".popup-container .content").html('');
-    setTimeout(() => {
-      jQuery(".close-pop.sf-off").removeClass('sf-off');
-    }, "500");
+function closechildPop(el, clear = false){
+if(clear){
+$('.freq-item-fgwp').remove();
+}
+jQuery(".popup-container").removeClass('widepop');
+jQuery(".popup-container").addClass('hidden');
+jQuery(".pop-grad").addClass('hidden');
+jQuery(".popup-container .content").html('');
+setTimeout(() => {
+jQuery(".close-pop.sf-off").removeClass('sf-off');
+}, "500");
+}
+
+{% comment %}add sf to notes on quick quotes when url has ?page=accept "{% endcomment %}
+{%- if canonical_url contains "/apps/request-quote" -%}
+$(document).ready(function() {
+
+if (window.location.href.indexOf("/apps/request-quote?page=request") > -1) {
+setTimeout(function(){
+  if($('#cart-empty h2').text().indexOf('Your cart is empty') > -1 ){
+    var emptyInstruction = '<div>';
+    emptyInstruction += '<div>To get started on your quote:</div>';
+    emptyInstruction += '<ul>';
+    emptyInstruction += '<li>Step 1 - Add the items you are interested in to your cart.</li>';
+    emptyInstruction += '<li>Step 2 - Scroll down to the footer of the cart and click the Request a Quote button.</li>';
+    emptyInstruction += '</ul>';
+    emptyInstruction += ' <img style="border: 1px solid #ccc; max-width: 1000px; width:100%" src="https://cdn.shopify.com/s/files/1/0624/3270/6740/files/quote-request.jpg?v=1729104851" alt="Request a Quote Location">';
+    emptyInstruction += '</div>';
+
+
+    $('#cart-empty').append(emptyInstruction);
   }
+}, 2000);
+}else if (window.location.href.indexOf("/apps/request-quote?page=accept&note=sf") > -1) {
+$('#pnlQuote').prepend("<div class='waitblock' style='border-bottom:1px solid #202122; padding:5px 10px;'><i class='fa-solid fa-hourglass-start'></i> Please wait... </div>")
 
-  {% comment %}add sf to notes on quick quotes when url has ?page=accept "{% endcomment %}
-  {%- if canonical_url contains "/apps/request-quote" -%}
-  $(document).ready(function() {
+setTimeout(function(){
+  var note_box = $('#quote-txt-comment');
+  var note_send = $('#send-comment');
+  var quote_comments = $('#quote-comments p');
+  var superfreak_note = "Please add SuperFreak to this quote.";
+  var run_sf_add = 1;
+  var show_confirm_note = 1;
 
-    if (window.location.href.indexOf("/apps/request-quote?page=request") > -1) {
-      setTimeout(function(){
-        if($('#cart-empty h2').text().indexOf('Your cart is empty') > -1 ){
-          var emptyInstruction = '<div>';
-          emptyInstruction += '<div>To get started on your quote:</div>';
-          emptyInstruction += '<ul>';
-          emptyInstruction += '<li>Step 1 - Add the items you are interested in to your cart.</li>';
-          emptyInstruction += '<li>Step 2 - Scroll down to the footer of the cart and click the Request a Quote button.</li>';
-          emptyInstruction += '</ul>';
-          emptyInstruction += ' <img style="border: 1px solid #ccc; max-width: 1000px; width:100%" src="https://cdn.shopify.com/s/files/1/0624/3270/6740/files/quote-request.jpg?v=1729104851" alt="Request a Quote Location">';
-          emptyInstruction += '</div>';
-
-
-          $('#cart-empty').append(emptyInstruction);
-        }
-      }, 2000);
-    }else if (window.location.href.indexOf("/apps/request-quote?page=accept&note=sf") > -1) {
-      $('#pnlQuote').prepend("<div class='waitblock' style='border-bottom:1px solid #202122; padding:5px 10px;'><i class='fa-solid fa-hourglass-start'></i> Please wait... </div>")
-
-      setTimeout(function(){
-        var note_box = $('#quote-txt-comment');
-        var note_send = $('#send-comment');
-        var quote_comments = $('#quote-comments p');
-        var superfreak_note = "Please add SuperFreak to this quote.";
-        var run_sf_add = 1;
-        var show_confirm_note = 1;
-
-        // check if superfreak note is there already
-        quote_comments.each(function () {
-          if ($(this).text() == superfreak_note) {
-            run_sf_add = 0;
-          }
-        });
-
-        // check if cf is in quote already
-        $(".qq-product-col .item-title").each(function () {
-          if($(this).text().indexOf('SuperFreak') > -1 ){
-            show_confirm_note = 0;
-          }
-        });
-
-        if(show_confirm_note == 1 && run_sf_add == 0){
-          $('.waitblock').hide();
-          $('#quote-bottom-buttons').hide();
-          $('#pnlQuote').prepend("<div style='border-bottom:1px solid #202122; padding:5px 10px;'><i class='fa-sharp fa-regular fa-notebook'></i> Thank you for your reply! A customer service representative will update your quote and notify you when it has been updated.</div>")
-        }else if(run_sf_add == 1){
-          // check for comment before adding comment
-          note_box.val(superfreak_note);
-          $('#send-comment').click();
-          $('#quote-bottom-buttons').hide();
-
-        }else{
-          $('.waitblock').hide();
-        }
-
-      }, 2000);
+  // check if superfreak note is there already
+  quote_comments.each(function () {
+    if ($(this).text() == superfreak_note) {
+      run_sf_add = 0;
     }
   });
-  {%- endif -%}
+
+  // check if cf is in quote already
+  $(".qq-product-col .item-title").each(function () {
+    if($(this).text().indexOf('SuperFreak') > -1 ){
+      show_confirm_note = 0;
+    }
+  });
+
+  if(show_confirm_note == 1 && run_sf_add == 0){
+    $('.waitblock').hide();
+    $('#quote-bottom-buttons').hide();
+    $('#pnlQuote').prepend("<div style='border-bottom:1px solid #202122; padding:5px 10px;'><i class='fa-sharp fa-regular fa-notebook'></i> Thank you for your reply! A customer service representative will update your quote and notify you when it has been updated.</div>")
+  }else if(run_sf_add == 1){
+    // check for comment before adding comment
+    note_box.val(superfreak_note);
+    $('#send-comment').click();
+    $('#quote-bottom-buttons').hide();
+
+  }else{
+    $('.waitblock').hide();
+  }
+
+}, 2000);
+}
+});
+{%- endif -%}
 
 
 
 </script>
 <div class="pop-grad hidden"></div>
 {%
-        render 'finance-pop'
+  render 'finance-pop'
 %}
 
 {% style %}
-  .footer-icon-grid {
-    display: flex;
-    justify-content: space-between;
-    padding: 26px 37px;
-    flex-wrap: wrap;
-    border-radius: 65px;
-    background: linear-gradient(298.47deg, #F3F6F9 0%, #E5E8EF 100%);
-    margin-bottom: 30px;
-    gap: 40px 20px;
-    position: relative;
-  }
+.footer-icon-grid {
+display: flex;
+justify-content: space-between;
+padding: 26px 37px;
+flex-wrap: wrap;
+border-radius: 65px;
+background: linear-gradient(298.47deg, #F3F6F9 0%, #E5E8EF 100%);
+margin-bottom: 30px;
+gap: 40px 20px;
+position: relative;
+}
 
-  .footer-icon {
-    flex-basis: 45%;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-start;
-    align-items: center;
-  }
+.footer-icon {
+flex-basis: 45%;
+display: flex;
+flex-direction: column;
+justify-content: flex-start;
+align-items: center;
+}
 
-  .footer-icon svg {
-    height: 40px;
-    width: 50px;
-    color: {{ settings.colors.icons }};
-  }
+.footer-icon svg {
+height: 40px;
+width: 50px;
+color: {{ settings.colors.icons }};
+}
 
-  .footer-text {
-    color: {{ settings.color_dark_gray }};
-    text-align: center;
-    font-size: 16px;
-    line-height: 20px;
-  }
-  @media (max-width: 1024px){
-    .footer-icon-grid:before {
-      content: '';
-      position: absolute;
-      background: {{ settings.colors.section_background }};
-      width: 1px;
-      height: calc(100% - 20px);
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-    }
+.footer-text {
+color: {{ settings.color_dark_gray }};
+text-align: center;
+font-size: 16px;
+line-height: 20px;
+}
+@media (max-width: 1024px){
+.footer-icon-grid:before {
+content: '';
+position: absolute;
+background: {{ settings.colors.section_background }};
+width: 1px;
+height: calc(100% - 20px);
+top: 50%;
+left: 50%;
+transform: translate(-50%, -50%);
+}
 
-    .footer-icon-grid:after {
-      content: '';
-      position: absolute;
-      background: {{ settings.colors.section_background }};
-      width: calc(100% - 20px);
-      height: 1px;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%);
-    }
-    .site-footer-block-social-accounts{
-      text-align: center;
-    }
-  }
-  @media (min-width: 1024px){
-    .footer-icon-grid {
-      display: flex;
-      justify-content: space-between;
-      padding: 26px 54px;
-      border-radius: 65px;
-      background: linear-gradient(298.47deg, #F3F6F9 0%, #E5E8EF 100%);
-      margin-bottom: 65px;
-    }
+.footer-icon-grid:after {
+content: '';
+position: absolute;
+background: {{ settings.colors.section_background }};
+width: calc(100% - 20px);
+height: 1px;
+top: 50%;
+left: 50%;
+transform: translate(-50%);
+}
+.site-footer-block-social-accounts{
+text-align: center;
+}
+}
+@media (min-width: 1024px){
+.footer-icon-grid {
+display: flex;
+justify-content: space-between;
+padding: 26px 54px;
+border-radius: 65px;
+background: linear-gradient(298.47deg, #F3F6F9 0%, #E5E8EF 100%);
+margin-bottom: 65px;
+}
 
-    .footer-icon {
-      flex-basis: 22%;
-      display: flex;
-      gap: 20px;
-      flex-direction: row;
-      align-items: center;
-    }
+.footer-icon {
+flex-basis: 22%;
+display: flex;
+gap: 20px;
+flex-direction: row;
+align-items: center;
+}
 
-    .footer-icon svg {
-      height: 40px;
-      width: 50px;
-      color:  {{ settings.colors.icons }};
-    }
+.footer-icon svg {
+height: 40px;
+width: 50px;
+color:  {{ settings.colors.icons }};
+}
 
-    .footer-text {
-      color:  {{ settings.colors.text }};
-      font-size: 16px;
-      line-height: 20px;
-      text-align: left;
-    }
-  }
+.footer-text {
+color:  {{ settings.colors.text }};
+font-size: 16px;
+line-height: 20px;
+text-align: left;
+}
+}
 
 {% endstyle %}
 
 {% schema %}
 {
-  "name": "t:sections.footer.name",
-  "max_blocks": 7,
-  "settings": [
-    {
-      "type": "header",
-      "content": "t:sections.footer.header_1.content"
-    },
-    {
-      "type": "checkbox",
-      "id": "payment_icons",
-      "label": "t:sections.footer.payment_icons.label",
-      "default": false
-    },
-    {
-      "type": "header",
-      "content": "t:sections.footer.header_2.content",
-      "info": "t:sections.footer.header_2.info"
-    },
-    {
-      "type": "checkbox",
-      "id": "show_locale_selector",
-      "label": "t:sections.footer.show_locale_selector.label",
-      "default": true
-    },
-    {
-      "type": "header",
-      "content": "t:sections.footer.header_3.content",
-      "info": "t:sections.footer.header_3.info"
-    },
-    {
-      "type": "checkbox",
-      "id": "show_currency_selector",
-      "label": "t:sections.footer.show_currency_selector.label",
-      "default": true
-    },
-    {
-      "type": "header",
-      "content": "t:sections.footer.header_4.content"
-    },
-    {
-      "type": "link_list",
-      "id": "additional_menu",
-      "label": "t:sections.footer.additional_menu.label",
-      "default": "footer",
-      "info": "t:sections.footer.additional_menu.info"
-    }
-  ],
-  "blocks": [
-    {
-      "type": "menu",
-      "name": "t:sections.footer.blocks.menu.name",
-      "settings": [
-        {
-          "type": "link_list",
-          "id": "menu",
-          "label": "t:sections.footer.blocks.menu.menu.label",
-          "default": "main-menu",
-          "info": "t:sections.footer.blocks.menu.menu.info"
-        }
-      ]
-    },
-    {
-      "type": "rich_text",
-      "name": "t:sections.footer.blocks.rich_text.name",
-      "settings": [
-        {
-          "type": "text",
-          "id": "title",
-          "label": "t:sections.footer.blocks.rich_text.title.label",
-          "default": "Rich text"
-        },
-        {
-          "type": "richtext",
-          "id": "text",
-          "label": "t:sections.footer.blocks.rich_text.text.label",
-          "default": "<p>Use this section to welcome customers to your store, say a bit about your brand, or share news and seasonal promotions.</p>"
-        }
-      ]
-    },
-    {
-      "type": "social_accounts",
-      "name": "t:sections.footer.blocks.social_accounts.name",
-      "limit": 1,
-      "settings": [
-        {
-          "type": "paragraph",
-          "content": "t:sections.footer.blocks.social_accounts.paragraph_1.content"
-        }
-      ]
-    },
-    {
-      "type": "newsletter",
-      "name": "t:sections.footer.blocks.newsletter.name",
-      "limit": 1,
-      "settings": [
-        {
-          "type": "text",
-          "id": "title",
-          "label": "t:sections.footer.blocks.newsletter.title.label",
-          "default": "Subscribe"
-        },
-        {
-          "type": "richtext",
-          "id": "text",
-          "label": "t:sections.footer.blocks.newsletter.text.label",
-          "default": "<p>Invite customers to join your mailing list.</p>"
-        }
-      ]
-    },
-    {
-      "type": "custom-liquid",
-      "name": "Custom Liquid",
-      "limit": 1,
-      "settings": [
-      {
-        "type": "liquid",
-        "id": "custom_liquid",
-        "label": "Custom Liquid",
-        "info": "Custom Liquid"
-      }
-      ]
-    }
-  ],
-  "default": {
-    "settings": {
-      "additional_menu": "footer"
-    },
-    "blocks": [
-      {
-        "type": "menu",
-        "settings": {
-        }
-      },
-      {
-        "type": "newsletter",
-        "settings": {
-        }
-      }
-    ]
+"name": "t:sections.footer.name",
+"max_blocks": 7,
+"settings": [
+{
+"type": "header",
+"content": "t:sections.footer.header_1.content"
+},
+{
+"type": "checkbox",
+"id": "payment_icons",
+"label": "t:sections.footer.payment_icons.label",
+"default": false
+},
+{
+"type": "header",
+"content": "t:sections.footer.header_2.content",
+"info": "t:sections.footer.header_2.info"
+},
+{
+"type": "checkbox",
+"id": "show_locale_selector",
+"label": "t:sections.footer.show_locale_selector.label",
+"default": true
+},
+{
+"type": "header",
+"content": "t:sections.footer.header_3.content",
+"info": "t:sections.footer.header_3.info"
+},
+{
+"type": "checkbox",
+"id": "show_currency_selector",
+"label": "t:sections.footer.show_currency_selector.label",
+"default": true
+},
+{
+"type": "header",
+"content": "t:sections.footer.header_4.content"
+},
+{
+"type": "link_list",
+"id": "additional_menu",
+"label": "t:sections.footer.additional_menu.label",
+"default": "footer",
+"info": "t:sections.footer.additional_menu.info"
+}
+],
+"blocks": [
+{
+"type": "menu",
+"name": "t:sections.footer.blocks.menu.name",
+"settings": [
+  {
+    "type": "link_list",
+    "id": "menu",
+    "label": "t:sections.footer.blocks.menu.menu.label",
+    "default": "main-menu",
+    "info": "t:sections.footer.blocks.menu.menu.info"
   }
+]
+},
+{
+"type": "rich_text",
+"name": "t:sections.footer.blocks.rich_text.name",
+"settings": [
+  {
+    "type": "text",
+    "id": "title",
+    "label": "t:sections.footer.blocks.rich_text.title.label",
+    "default": "Rich text"
+  },
+  {
+    "type": "richtext",
+    "id": "text",
+    "label": "t:sections.footer.blocks.rich_text.text.label",
+    "default": "<p>Use this section to welcome customers to your store, say a bit about your brand, or share news and seasonal promotions.</p>"
+  }
+]
+},
+{
+"type": "social_accounts",
+"name": "t:sections.footer.blocks.social_accounts.name",
+"limit": 1,
+"settings": [
+  {
+    "type": "paragraph",
+    "content": "t:sections.footer.blocks.social_accounts.paragraph_1.content"
+  }
+]
+},
+{
+"type": "newsletter",
+"name": "t:sections.footer.blocks.newsletter.name",
+"limit": 1,
+"settings": [
+  {
+    "type": "text",
+    "id": "title",
+    "label": "t:sections.footer.blocks.newsletter.title.label",
+    "default": "Subscribe"
+  },
+  {
+    "type": "richtext",
+    "id": "text",
+    "label": "t:sections.footer.blocks.newsletter.text.label",
+    "default": "<p>Invite customers to join your mailing list.</p>"
+  }
+]
+},
+{
+"type": "custom-liquid",
+"name": "Custom Liquid",
+"limit": 1,
+"settings": [
+{
+  "type": "liquid",
+  "id": "custom_liquid",
+  "label": "Custom Liquid",
+  "info": "Custom Liquid"
+}
+]
+}
+],
+"default": {
+"settings": {
+"additional_menu": "footer"
+},
+"blocks": [
+{
+  "type": "menu",
+  "settings": {
+  }
+},
+{
+  "type": "newsletter",
+  "settings": {
+  }
+}
+]
+}
 }
 {% endschema %}

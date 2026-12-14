@@ -52,6 +52,7 @@
         },
         "banner_Umajqi": {
           "type": "banner",
+          "disabled": true,
           "settings": {
             "show_on": "normal",
             "banner-lg": "shopify://shop_images/black-friday-2026-1400x350.jpg",
@@ -62,6 +63,7 @@
         },
         "banner_xWQm6F": {
           "type": "banner",
+          "disabled": true,
           "settings": {
             "show_on": "normal",
             "banner-lg": "shopify://shop_images/cf-clearance-cleanout-desktop-fall-2026-1400-x-350.jpg",
