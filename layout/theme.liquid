@@ -1,7 +1,7 @@
 <!doctype html>
 <html class="no-js no-touch" lang="{{ request.locale.iso_code }}">
 <head>
-{%- if shop.permanent_domain contains "cleanfreak-dev.myshopify.com" -%}
+{%- if shop.permanent_domain contains "cleanfreak-dev.myshopify.com" or shop.permanent_domain contains "airmovers-dev.myshopify.com" -%}
 <!-- hiding from robots/search -->
 <meta name="robots" content="noindex, nofollow">
 {%- endif  -%}
